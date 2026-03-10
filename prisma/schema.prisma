@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
@@ -17,9 +17,9 @@ model Keyword {
 
 model NewsItem {
   id          Int       @id @default(autoincrement())
-  title       String    @db.VarChar(500)
-  description String?   @db.Text
-  url         String    @db.VarChar(500)
+  title       String
+  description String?
+  url         String
   source      String?
   author      String?
   publishedAt DateTime?
@@ -33,8 +33,8 @@ model NewsItem {
 
 model DailyReport {
   id        Int      @id @default(autoincrement())
-  keywords  String   @db.Text
+  keywords  String
   newsCount Int
-  summary   String   @db.LongText
+  summary   String
   sentAt    DateTime @default(now())
 }
